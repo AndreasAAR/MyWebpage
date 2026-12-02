@@ -1,0 +1,42 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+
+<h1>Projects</h1>
+<p class="lead">
+  A collection of software, data, and research projects. Each entry has its own subpage
+  with background notes and links to the underlying GitHub repository or live demo.
+</p>
+
+<div class="card-grid">
+  {% assign sorted_projects = site.projects | sort: "order" %}
+  {% for project in sorted_projects %}
+  <article class="card">
+    <div class="project-meta-row">
+      {% if project.category %}<span class="pill">{{ project.category }}</span>{% endif %}
+      {% if project.status %}<span class="pill pill-muted">{{ project.status }}</span>{% endif %}
+    </div>
+    <h3>
+      <a class="card-title-link" href="{{ project.url | relative_url }}">{{ project.title }}</a>
+    </h3>
+    <p>{{ project.summary }}</p>
+    {% if project.tags %}
+    <div class="tag-row" style="margin-bottom: 1rem;">
+      {% for tag in project.tags %}
+      <span class="tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="card-footer">
+      <a href="{{ project.url | relative_url }}">Details →</a>
+      {% if project.repo %}
+      <a href="{{ project.repo }}" target="_blank" rel="noopener">Repo ↗</a>
+      {% elsif project.demo %}
+      <a href="{{ project.demo }}" target="_blank" rel="noopener">Live ↗</a>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>

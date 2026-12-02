@@ -1,29 +1,61 @@
-<!-- https://andreasaar.github.io/MyWebpage/ -->
+---
+layout: default
+title: Home
+---
 
-<!DOCTYPE html>
+<section class="hero">
+  <span class="eyebrow">Researcher · Software &amp; Data Engineer</span>
+  <h1>Andreas Ährlund-Richter</h1>
+  <p class="lead">
+    Bridging life science research and software engineering — building data platforms,
+    analytical tools, and learning in public through hands-on projects.
+  </p>
+  <div class="action-row">
+    <a class="btn btn-primary" href="{{ '/projects/' | relative_url }}">Browse Projects</a>
+    <a class="btn btn-secondary" href="{{ '/pokedex/' | relative_url }}">Personal Pokédex</a>
+    <a class="btn btn-secondary" href="https://github.com/AndreasAAR" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</section>
 
-<html>
-<header></header>
-<head>
-   <link rel="stylesheet" type="text/css" href="index.css">
-</head>
-<meta name=""="">
-<title="UNDER CONSTRUCTION">
-<h1>Andreas Ährlund-Richter</h1>
-<h2>Researcher and software developer.</h2>
-<!-- List with links on different skills -->
-<p>This is where the introduction about <em>Andreas goes</em>.</p>
-<h2>Overview</h2>
-<!-- List with links on different skills -->
-<!--Skills should be unpaid work, academia, backend, neural network, app dev-->
-<p>We will link the early work after an introduction,
-  a carousel or clickables, separate sites on informatics and types of work.<p>
-<ul>
-  <li> <dt> Research <dt><dd>Research, both wet-lab and digital.</dd></li>
-   <li> <dt> Public death and Pharma Data<dt><dd>A website comparing public death causes and pharma usage. <a href="https://andreasaar.pythonanywhere.com/"> Click here for details </a></dd></li>
-  <li> <dt> IT-work<dt><dd>Skills and portfolio work. <a href="./Bioinformatics.html"> Click here for details </a></dd></li>
-  <li><dt> Fun<dt> <dd>Merry Christmas Jjagi! <a href="./Laylas Advent Calendar.html"> Click here for details </a></dd></li>
-  <li> <dt> Other<dt><dd></dd></li>
-<ul>
-<a  href = Andreas.ahrlund@gmail.com >"Send a mail, to Andreas.ahrlund@gmail.com" </a>
-</html>
+<section class="section">
+  <div class="section-header">
+    <h2>Featured Projects</h2>
+    <a class="section-link" href="{{ '/projects/' | relative_url }}">View all →</a>
+  </div>
+
+  <div class="card-grid">
+    {% assign sorted_projects = site.projects | sort: "order" %}
+    {% for project in sorted_projects %}
+    <article class="card">
+      <div class="project-meta-row">
+        {% if project.category %}<span class="pill">{{ project.category }}</span>{% endif %}
+        {% if project.date %}<time class="meta-date">{{ project.date | date: "%Y" }}</time>{% endif %}
+      </div>
+      <h3>
+        <a class="card-title-link" href="{{ project.url | relative_url }}">{{ project.title }}</a>
+      </h3>
+      <p>{{ project.summary }}</p>
+      <div class="card-footer">
+        <a href="{{ project.url | relative_url }}">Read more →</a>
+        {% if project.repo %}
+        <a href="{{ project.repo }}" target="_blank" rel="noopener">GitHub ↗</a>
+        {% elsif project.demo %}
+        <a href="{{ project.demo }}" target="_blank" rel="noopener">Live ↗</a>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2>Motivation Log</h2>
+    <a class="section-link" href="{{ '/pokedex/' | relative_url }}">Open Pokédex →</a>
+  </div>
+  <p class="lead">
+    Every completed project, major IT book takeaway, or certification unlocks a new Pokémon in my
+    <a href="{{ '/pokedex/' | relative_url }}">personal Pokédex</a> — currently
+    <strong>{{ site.data.pokedex | size }}</strong> caught.
+  </p>
+</section>

@@ -1,0 +1,40 @@
+---
+layout: default
+---
+<article class="project-article">
+  <a class="back-link" href="{{ '/projects/' | relative_url }}">← All Projects</a>
+
+  <header class="project-header">
+    <div class="project-meta-row">
+      {% if page.category %}<span class="pill">{{ page.category }}</span>{% endif %}
+      {% if page.status %}<span class="pill pill-muted">{{ page.status }}</span>{% endif %}
+      {% if page.date %}<time class="meta-date">{{ page.date | date: "%Y-%m" }}</time>{% endif %}
+    </div>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+
+    {% if page.tags %}
+    <div class="tag-row">
+      {% for tag in page.tags %}
+      <span class="tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="action-row">
+      {% if page.repo %}
+      <a class="btn btn-primary" href="{{ page.repo }}" target="_blank" rel="noopener">View on GitHub ↗</a>
+      {% endif %}
+      {% if page.demo %}
+      <a class="btn btn-secondary" href="{{ page.demo }}" target="_blank" rel="noopener">Live Demo ↗</a>
+      {% endif %}
+      {% if page.article %}
+      <a class="btn btn-secondary" href="{{ page.article }}" target="_blank" rel="noopener">Read Article ↗</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>

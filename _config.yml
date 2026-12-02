@@ -1,1 +1,25 @@
-theme: jekyll-theme-tactile
+title: Andreas Ährlund-Richter
+description: Researcher and software developer — portfolio, projects, and learning log.
+url: "https://andreasaar.github.io"
+baseurl: "/MyWebpage"
+
+markdown: kramdown
+permalink: pretty
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "project"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - old_stubs
