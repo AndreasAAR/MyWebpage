@@ -21,6 +21,8 @@ A multi-year repository of Advent of Code solutions spanning **2019–2026**, pr
 
 Starting in 2026, I'm using agentic coding as a pair-programming and learning partner — explicitly avoiding external spoilers or solution lookups, and instead deriving solutions from first principles and computer science fundamentals (hash maps, heaps, modular arithmetic, complexity trade-offs).
 
+- **Goal / Pokédex Reward:** If we finish Advent of Code 2026 successfully, we evolve Pikachu and add a **Raichu (#026)** to the [Personal Pokédex](/MyWebpage/pokedex/)! ⚡
+
 ## Structure
 
 - `utils/` — standard-library helpers for reading puzzle inputs (`read_ints`, `read_lines`, `read_grid`, `read_blocks`), fetching inputs, and submitting answers.
