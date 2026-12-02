@@ -32,3 +32,12 @@
   notes: Built reusable Python input/fetch/submit utilities and started solving 2026 from first principles.
   url: https://github.com/AndreasAAR/AndreasAAR-AdventOfCode
   link_label: View repo
+
+- id: 52
+  pokemon: Meowth
+  category: project
+  title: Cross-Marketplace Listing Sync & Pricing Engine
+  date: 2026-11-19
+  notes: Built a private, budgeted multi-marketplace sync & seasonality pricing system with SQLite state and pytest coverage.
+  url: /MyWebpage/projects/cross-marketplace-sync/
+  link_label: Case study
