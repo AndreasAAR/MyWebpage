@@ -1,0 +1,35 @@
+# MyWebpage — Code Map
+
+> Keep this map updated whenever files, layouts, projects, or data structures are added, moved, or removed.
+
+## Directory Overview
+
+| Path | Responsibility |
+|---|---|
+| `_config.yml` | Jekyll config (`baseurl: "/MyWebpage"`, `_projects` collection, `exclude` list) |
+| `_layouts/default.html` | Shared page chrome: sticky header, nav (`Home`, `Projects`, `Pokédex`), theme toggle, footer |
+| `_layouts/project.html` | Project subpage template: back link, category/status pills, tags, GitHub/Demo/Article buttons, Markdown prose |
+| `_projects/` | Live portfolio subpages (each `.md` auto-builds to `/MyWebpage/projects/<name>/`) |
+| `_data/pokedex.yml` | YAML data source for `/pokedex/` (supports `locked: true` silhouette goals) |
+| `assets/css/style.css` | Main light/dark stylesheet, cards, prose, Pokédex grid & silhouette filters |
+| `assets/js/main.js` | Theme toggle (`localStorage`) and Pokédex category filter buttons |
+| `old_stubs/` | Excluded draft/legacy pages (`Bioinformatics.html`, `bioinformatics.md`, `pharma-data.md`) |
+| `audio/`, `images/`, `index.css`, `Laylas Advent Calendar.html` | Preserved legacy holiday page (not linked in main navigation) |
+
+## Entry Points & Pages
+
+- `index.html` — Home page (hero, auto-sorted `_projects/` cards, caught Pokédex count)
+- `projects.html` — `/projects/` index listing all live `_projects/*.md`
+- `pokedex.html` — `/pokedex/` stats bar, category filters, caught cards, and `is-locked` silhouette cards
+
+## Live Project Subpages (`_projects/`)
+
+- `_projects/advent-of-code.md` — Advent of Code (`Active`, links to `AndreasAAR-AdventOfCode` + Raichu goal)
+- `_projects/cross-marketplace-sync.md` — Cross-Marketplace Listing Sync & Pricing Engine (`Private` architecture case study, no repo link)
+
+## Validation
+
+Validate `_config.yml`, `_data/pokedex.yml`, and `_projects/*.md` frontmatter with PyYAML before committing:
+```powershell
+python -c "import yaml, pathlib; yaml.safe_load(pathlib.Path('_config.yml').read_text()); yaml.safe_load(pathlib.Path('_data/pokedex.yml').read_text()); print('OK')"
+```
