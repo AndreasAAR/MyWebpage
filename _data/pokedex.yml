@@ -24,6 +24,14 @@
   url: https://github.com/AndreasAAR/MyWebpage
   link_label: View repo
 
+- id: 2
+  pokemon: Ivysaur
+  category: certification
+  locked: true
+  title: DataCamp — AI Engineer for Developers Associate
+  date: Ongoing
+  notes: Working toward the DataCamp AI Engineer for Developers Associate certification.
+
 - id: 25
   pokemon: Pikachu
   category: project
