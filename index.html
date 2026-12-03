@@ -12,7 +12,7 @@ title: Home
   </p>
   <div class="action-row">
     <a class="btn btn-primary" href="{{ '/projects/' | relative_url }}">Browse Projects</a>
-    <a class="btn btn-secondary" href="{{ '/pokedex/' | relative_url }}">Personal Pokédex</a>
+    <a class="btn btn-secondary" href="{{ '/pokedex/' | relative_url }}">Project Pokédex</a>
     <a class="btn btn-secondary" href="https://github.com/AndreasAAR" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </section>
@@ -50,13 +50,13 @@ title: Home
 
 <section class="section">
   <div class="section-header">
-    <h2>Motivation Log</h2>
+    <h2>Project Pokédex</h2>
     <a class="section-link" href="{{ '/pokedex/' | relative_url }}">Open Pokédex →</a>
   </div>
   <p class="lead">
     {% assign caught_count = site.data.pokedex | where_exp: "item", "item.locked != true" | size %}
-    Every completed project, major IT book takeaway, or certification unlocks a new Pokémon in my
-    <a href="{{ '/pokedex/' | relative_url }}">personal Pokédex</a> — currently
-    <strong>{{ caught_count }}</strong> caught.
+    Catching Pokémon with projects! Every finished project, IT book takeaway, or certification
+    unlocks a new entry in my <a href="{{ '/pokedex/' | relative_url }}">Project Pokédex</a>
+    (started Dec 2026) — currently <strong>{{ caught_count }}</strong> caught.
   </p>
 </section>

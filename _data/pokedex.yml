@@ -18,9 +18,9 @@
 - id: 1
   pokemon: Bulbasaur
   category: project
-  title: Portfolio & Personal Pokédex Launch
+  title: Portfolio & Project Pokédex Launch
   date: 2026-12-02
-  notes: Refactored MyWebpage into a clean Jekyll + Markdown portfolio with a modular project collection and Pokédex tracker.
+  notes: Refactored MyWebpage into a clean Jekyll + Markdown portfolio with a modular project collection and Project Pokédex.
   url: https://github.com/AndreasAAR/MyWebpage
   link_label: View repo
 

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Pokédex
+title: Project Pokédex
 permalink: /pokedex/
 ---
 
@@ -11,10 +11,12 @@ permalink: /pokedex/
 {% assign book_count = caught | where: "category", "book" | size %}
 {% assign cert_count = caught | where: "category", "certification" | size %}
 
-<h1>Personal Pokédex</h1>
+<span class="eyebrow">Started Dec 2026</span>
+<h1>Project Pokédex</h1>
 <p class="lead">
-  A personal motivation tracker — each Pokémon represents a finished project, a major IT book
-  with a written takeaway, or a newly earned certification. Silhouettes mark goals currently in progress.
+  Catching Pokémon with projects! Each Pokémon represents a finished milestone — a shipped
+  project, an IT book with a written takeaway, or a newly earned certification. Silhouettes mark
+  quests currently in progress.
 </p>
 
 <div class="pokedex-stats">

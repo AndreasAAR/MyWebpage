@@ -21,7 +21,7 @@ A multi-year repository of Advent of Code solutions spanning **2019–2026**, pr
 
 Starting in 2026, I'm using agentic coding as a pair-programming and learning partner — explicitly avoiding external spoilers or solution lookups, and instead deriving solutions from first principles and computer science fundamentals (hash maps, heaps, modular arithmetic, complexity trade-offs).
 
-- **Goal / Pokédex Reward:** If we finish Advent of Code 2026 successfully, we evolve Pikachu and add a **Raichu (#026)** to the [Personal Pokédex](/MyWebpage/pokedex/)! ⚡
+- **Goal / Pokédex Reward:** If we finish Advent of Code 2026 successfully, we evolve Pikachu and add a **Raichu (#026)** to the [Project Pokédex](/MyWebpage/pokedex/)! ⚡
 
 ## Structure
 
