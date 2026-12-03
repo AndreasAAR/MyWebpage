@@ -33,6 +33,16 @@
   url: https://github.com/AndreasAAR/AndreasAAR-AdventOfCode
   link_label: View repo
 
+- id: 26
+  pokemon: Raichu
+  category: project
+  locked: true
+  title: Advent of Code 2026 — Full Completion
+  date: In progress
+  notes: Unlock by completing all of Advent of Code 2026 from first principles (currently 6/24 stars).
+  url: /MyWebpage/projects/advent-of-code/
+  link_label: Track progress
+
 - id: 52
   pokemon: Meowth
   category: project

@@ -54,8 +54,9 @@ title: Home
     <a class="section-link" href="{{ '/pokedex/' | relative_url }}">Open Pokédex →</a>
   </div>
   <p class="lead">
+    {% assign caught_count = site.data.pokedex | where_exp: "item", "item.locked != true" | size %}
     Every completed project, major IT book takeaway, or certification unlocks a new Pokémon in my
     <a href="{{ '/pokedex/' | relative_url }}">personal Pokédex</a> — currently
-    <strong>{{ site.data.pokedex | size }}</strong> caught.
+    <strong>{{ caught_count }}</strong> caught.
   </p>
 </section>

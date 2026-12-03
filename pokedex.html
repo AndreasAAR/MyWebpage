@@ -5,20 +5,22 @@ permalink: /pokedex/
 ---
 
 {% assign entries = site.data.pokedex %}
-{% assign project_count = entries | where: "category", "project" | size %}
-{% assign book_count = entries | where: "category", "book" | size %}
-{% assign cert_count = entries | where: "category", "certification" | size %}
+{% assign caught = entries | where_exp: "item", "item.locked != true" %}
+{% assign locked = entries | where: "locked", true %}
+{% assign project_count = caught | where: "category", "project" | size %}
+{% assign book_count = caught | where: "category", "book" | size %}
+{% assign cert_count = caught | where: "category", "certification" | size %}
 
 <h1>Personal Pokédex</h1>
 <p class="lead">
   A personal motivation tracker — each Pokémon represents a finished project, a major IT book
-  with a written takeaway, or a newly earned certification.
+  with a written takeaway, or a newly earned certification. Silhouettes mark goals currently in progress.
 </p>
 
 <div class="pokedex-stats">
   <div class="stat-box">
-    <div class="stat-value">{{ entries | size }}</div>
-    <div class="stat-label">Total Caught</div>
+    <div class="stat-value">{{ caught | size }}</div>
+    <div class="stat-label">Total Caught{% if locked.size > 0 %} · {{ locked.size }} in progress{% endif %}</div>
   </div>
   <div class="stat-box">
     <div class="stat-value">{{ project_count }}</div>
@@ -36,27 +38,31 @@ permalink: /pokedex/
 
 <div class="filter-bar" role="group" aria-label="Filter Pokédex by category">
   <button class="filter-btn active" type="button" data-filter="all">All ({{ entries | size }})</button>
-  <button class="filter-btn" type="button" data-filter="project">Projects ({{ project_count }})</button>
-  <button class="filter-btn" type="button" data-filter="book">Books ({{ book_count }})</button>
-  <button class="filter-btn" type="button" data-filter="certification">Certifications ({{ cert_count }})</button>
+  <button class="filter-btn" type="button" data-filter="project">Projects ({{ entries | where: "category", "project" | size }})</button>
+  <button class="filter-btn" type="button" data-filter="book">Books ({{ entries | where: "category", "book" | size }})</button>
+  <button class="filter-btn" type="button" data-filter="certification">Certifications ({{ entries | where: "category", "certification" | size }})</button>
 </div>
 
 <div class="pokedex-grid">
   {% for item in entries %}
   {% capture padded_id %}{% if item.id < 10 %}00{{ item.id }}{% elsif item.id < 100 %}0{{ item.id }}{% else %}{{ item.id }}{% endif %}{% endcapture %}
-  <article class="poke-card" data-category="{{ item.category }}">
+  <article class="poke-card{% if item.locked %} is-locked{% endif %}" data-category="{{ item.category }}">
     <div class="poke-visual">
       <span class="poke-dex-num">#{{ padded_id }}</span>
+      {% if item.locked %}
+      <span class="poke-cat-badge poke-cat-locked">In Progress</span>
+      {% else %}
       <span class="poke-cat-badge poke-cat-{{ item.category }}">{{ item.category }}</span>
+      {% endif %}
       <img
         src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/{{ item.id }}.png"
-        alt="{{ item.pokemon }}"
+        alt="{% if item.locked %}{{ item.pokemon }} silhouette (in progress){% else %}{{ item.pokemon }}{% endif %}"
         loading="lazy"
         onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{{ item.id }}.png';"
       >
     </div>
     <div class="poke-body">
-      <div class="poke-name">{{ item.pokemon }}</div>
+      <div class="poke-name">{{ item.pokemon }}{% if item.locked %} · Goal{% endif %}</div>
       <h2 class="poke-title">{{ item.title }}</h2>
       {% if item.notes %}
       <p class="poke-notes">{{ item.notes }}</p>
