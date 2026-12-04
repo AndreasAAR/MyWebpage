@@ -59,3 +59,12 @@
   notes: Built a private, budgeted multi-marketplace sync & seasonality pricing system with SQLite state and pytest coverage.
   url: /MyWebpage/projects/cross-marketplace-sync/
   link_label: Case study
+
+- id: 163
+  pokemon: Hoothoot
+  category: project
+  title: PageCast — EPUB & PDF to Audiobook Studio
+  date: 2026-12-04
+  notes: Built a Python package, Typer CLI, and FastAPI studio turning public-domain & user-owned EPUB/PDF books into chapter-marked M4B audiobooks with pluggable neural TTS, hybrid LLM formula cleanup, and EBU R128 mastering.
+  url: https://github.com/AndreasAAR/PageCast
+  link_label: View repo

@@ -25,6 +25,7 @@
 ## Live Project Subpages (`_projects/`)
 
 - `_projects/advent-of-code.md` — Advent of Code (`Active`, links to `AndreasAAR-AdventOfCode` + Raichu goal)
+- `_projects/pagecast.md` — PageCast EPUB & PDF to Audiobook Pipeline (`Active`, links to `PageCast` + embedded public-domain MP3 demo at `assets/audio/pagecast-time-machine-demo.mp3`)
 - `_projects/cross-marketplace-sync.md` — Cross-Marketplace Listing Sync & Pricing Engine (`Private` architecture case study, no repo link)
 
 ## Validation
