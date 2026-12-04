@@ -25,5 +25,5 @@ Starting in 2026, I'm using agentic coding as a pair-programming and learning pa
 
 ## Structure
 
-- `utils/` — standard-library helpers for reading puzzle inputs (`read_ints`, `read_lines`, `read_grid`, `read_blocks`), fetching inputs, and submitting answers.
-- `YYYY/DD/` — per-day solutions (`pt1.py`, `pt2.py`) verified against official examples.
+- `utils/` — standard-library helpers for reading puzzle inputs (`read_ints`, `read_lines`, `read_grid`, `read_blocks`), fetching inputs (`fetch.py`), submitting answers (`submit.py`), and a timed runner (`run.py`) with a **10-second hard timeout guard** to catch runaway brute-force or non-terminating cyclic solutions early.
+- `YYYY/DD/` — per-day solutions (`pt1.py`, `pt2.py`) verified against official examples, plus concise `NOTES.md` write-ups capturing the CS reasoning and pitfalls.
