@@ -62,6 +62,8 @@
   title: Swedish Weather & Traffic Incident Risk Forecaster
   date: In progress
   notes: Building an automated DuckDB + dbt lakehouse and LightGBM Poisson risk model predicting regional Swedish road incidents from 10-day SMHI snow & ice forecasts and live Polisen feeds.
+  url: https://github.com/AndreasAAR/traffic_accident_predictor
+  link_label: Preview WIP repo
 
 - id: 52
   pokemon: Meowth
