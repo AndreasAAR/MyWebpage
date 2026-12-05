@@ -80,3 +80,11 @@
   notes: Built a Python package, Typer CLI, and FastAPI studio turning public-domain & user-owned EPUB/PDF books into chapter-marked M4B audiobooks with pluggable neural TTS, hybrid LLM formula cleanup, and EBU R128 mastering.
   url: https://github.com/AndreasAAR/PageCast
   link_label: View repo
+
+- id: 164
+  pokemon: Noctowl
+  category: book
+  locked: true
+  title: "AI Engineering: Building Applications with Foundation Models — Chip Huyen (2025)"
+  date: In progress
+  notes: Reading Chip Huyen's O'Reilly guide (2025) on evaluating, adapting, and operating foundation model applications in production; unlocks upon finishing the book and publishing a written takeaway.
