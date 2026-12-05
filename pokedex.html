@@ -48,7 +48,8 @@ permalink: /pokedex/
 <div class="pokedex-grid">
   {% for item in entries %}
   {% capture padded_id %}{% if item.id < 10 %}00{{ item.id }}{% elsif item.id < 100 %}0{{ item.id }}{% else %}{{ item.id }}{% endif %}{% endcapture %}
-  <article class="poke-card{% if item.locked %} is-locked{% endif %}" data-category="{{ item.category }}">
+  {% assign sprite_id = item.sprite_id | default: item.id %}
+  <article class="poke-card{% if item.locked %} is-locked{% endif %}{% if item.faded %} is-faded{% endif %}" data-category="{{ item.category }}">
     <div class="poke-visual">
       <span class="poke-dex-num">#{{ padded_id }}</span>
       {% if item.locked %}
@@ -57,10 +58,10 @@ permalink: /pokedex/
       <span class="poke-cat-badge poke-cat-{{ item.category }}">{{ item.category }}</span>
       {% endif %}
       <img
-        src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/{{ item.id }}.png"
-        alt="{% if item.locked %}{{ item.pokemon }} silhouette (in progress){% else %}{{ item.pokemon }}{% endif %}"
+        src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/{{ sprite_id }}.png"
+        alt="{% if item.faded %}{{ item.pokemon }} (in progress){% elsif item.locked %}{{ item.pokemon }} silhouette (in progress){% else %}{{ item.pokemon }}{% endif %}"
         loading="lazy"
-        onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{{ item.id }}.png';"
+        onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{{ sprite_id }}.png';"
       >
     </div>
     <div class="poke-body">

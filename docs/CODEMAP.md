@@ -10,7 +10,7 @@
 | `_layouts/default.html` | Shared page chrome: sticky header, nav (`Home`, `Projects`, `Pokédex`), theme toggle, footer |
 | `_layouts/project.html` | Project subpage template: back link, category/status pills, tags, GitHub/Demo/Article buttons, Markdown prose |
 | `_projects/` | Live portfolio subpages (each `.md` auto-builds to `/MyWebpage/projects/<name>/`) |
-| `_data/pokedex.yml` | YAML data source for `/pokedex/` (supports `locked: true` silhouette goals) |
+| `_data/pokedex.yml` | YAML data source for `/pokedex/` (supports `locked: true` silhouette goals, `faded: true` opacity in-progress cards, and optional `sprite_id` for regional variants) |
 | `assets/css/style.css` | Main light/dark stylesheet, cards, prose, Pokédex grid & silhouette filters |
 | `assets/js/main.js` | Theme toggle (`localStorage`) and Pokédex category filter buttons |
 | `old_stubs/` | Excluded draft/legacy pages (`Bioinformatics.html`, `bioinformatics.md`, `pharma-data.md`) |
@@ -20,7 +20,7 @@
 
 - `index.html` — Home page (hero, auto-sorted `_projects/` cards, caught Pokédex count)
 - `projects.html` — `/projects/` index listing all live `_projects/*.md`
-- `pokedex.html` — `/pokedex/` stats bar, category filters, caught cards, and `is-locked` silhouette cards
+- `pokedex.html` — `/pokedex/` stats bar, category filters, caught cards, `is-locked` silhouette cards, `is-faded` (`faded: true`) opacity in-progress cards, and optional `sprite_id` regional variants
 
 ## Live Project Subpages (`_projects/`)
 

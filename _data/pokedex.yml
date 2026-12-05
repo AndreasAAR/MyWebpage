@@ -8,6 +8,9 @@
 #
 # Artwork is loaded automatically from the official PokéAPI sprites repo using
 # the National Pokédex `id` (e.g. 1 = Bulbasaur, 25 = Pikachu, 133 = Eevee).
+# Optional fields:
+#   - `sprite_id`: override PokéAPI sprite ID for regional forms (e.g. 10101 = Alolan Sandshrew)
+#   - `locked: true`: silhouette card for quests in progress (add `faded: true` for translucent ongoing style)
 #
 # Optional `url` can point to:
 #   - a local subpage:  /MyWebpage/projects/advent-of-code/
@@ -50,6 +53,16 @@
   notes: Unlock by completing all of Advent of Code 2026 from first principles (currently 10/24 stars).
   url: /MyWebpage/projects/advent-of-code/
   link_label: Track progress
+
+- id: 27
+  sprite_id: 10101
+  pokemon: Alolan Sandshrew
+  category: project
+  locked: true
+  faded: true
+  title: Swedish Weather & Traffic Incident Risk Forecaster
+  date: In progress
+  notes: Building an automated DuckDB + dbt lakehouse and LightGBM Poisson risk model predicting regional Swedish road incidents from 10-day SMHI snow & ice forecasts and live Polisen feeds.
 
 - id: 52
   pokemon: Meowth

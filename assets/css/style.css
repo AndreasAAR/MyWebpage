@@ -553,6 +553,12 @@ h3 {
   filter: brightness(0) invert(1) opacity(0.2);
 }
 
+.poke-card.is-locked.is-faded .poke-visual img,
+[data-theme="dark"] .poke-card.is-locked.is-faded .poke-visual img {
+  filter: saturate(0.85);
+  opacity: 0.38;
+}
+
 .poke-cat-locked {
   color: var(--text-faint);
 }
