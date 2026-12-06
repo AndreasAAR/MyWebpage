@@ -34,6 +34,24 @@ layout: default
     </div>
   </header>
 
+  {% if page.embed_url %}
+  <section class="embed-showcase" aria-label="{{ page.embed_label | default: 'Interactive preview' }}">
+    <div class="embed-toolbar">
+      <span class="embed-label">{{ page.embed_label | default: "Live Interactive Preview" }}</span>
+      <a class="embed-external" href="{{ page.demo | default: page.embed_url }}" target="_blank" rel="noopener">Open fullscreen ↗</a>
+    </div>
+    <iframe
+      class="embed-frame"
+      data-embed-src="{{ page.embed_url }}"
+      src="{{ page.embed_url }}"
+      title="{{ page.title }} — Interactive Preview"
+      style="height: {{ page.embed_height | default: 860 }}px;"
+      loading="lazy"
+      allowfullscreen>
+    </iframe>
+  </section>
+  {% endif %}
+
   <div class="prose">
     {{ content }}
   </div>

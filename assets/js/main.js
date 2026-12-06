@@ -1,4 +1,25 @@
 (function () {
+  function syncEmbedFrames(theme, isInitial) {
+    const frames = document.querySelectorAll("iframe.embed-frame[data-embed-src]");
+    frames.forEach(function (frame) {
+      const baseSrc = frame.getAttribute("data-embed-src");
+      if (!baseSrc) return;
+      if (isInitial) {
+        const sep = baseSrc.includes("?") ? "&" : "?";
+        const nextSrc = baseSrc + sep + "theme=" + encodeURIComponent(theme);
+        if (frame.getAttribute("src") !== nextSrc) {
+          frame.setAttribute("src", nextSrc);
+        }
+      } else if (frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: "theme-sync", theme: theme }, "*");
+      }
+    });
+  }
+
+  // Initial theme sync for embedded frames
+  const initialTheme = document.documentElement.getAttribute("data-theme") || "light";
+  syncEmbedFrames(initialTheme, true);
+
   // Light / Dark theme toggle
   const toggleBtn = document.getElementById("theme-toggle");
   if (toggleBtn) {
@@ -7,6 +28,7 @@
       const next = current === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("theme", next);
+      syncEmbedFrames(next, false);
     });
   }
 

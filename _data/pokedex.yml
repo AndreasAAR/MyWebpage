@@ -59,11 +59,11 @@
   pokemon: Alolan Sandshrew
   category: project
   locked: true
-  title: Swedish Weather & Traffic Incident Risk Forecaster
+  title: Swedish Regional Traffic Incident Predictor
   date: In progress
-  notes: Building an automated DuckDB + dbt lakehouse and LightGBM Poisson risk model predicting regional Swedish road incidents from 10-day SMHI snow & ice forecasts and live Polisen feeds.
-  url: https://github.com/AndreasAAR/traffic_accident_predictor
-  link_label: Preview WIP repo
+  notes: Building an automated DuckDB + dbt lakehouse and LightGBM Poisson risk model predicting regional Swedish traffic incidents across 21 counties using fleet exposure, calendar/daylight dynamics, 10-day SMHI forecasts, and Polisen vehicle-type NLP.
+  url: /MyWebpage/projects/traffic-accident-predictor/
+  link_label: View WIP page
 
 - id: 52
   pokemon: Meowth
