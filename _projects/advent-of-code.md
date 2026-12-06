@@ -2,7 +2,7 @@
 title: Advent of Code
 category: Algorithms
 status: Active
-order: 1
+order: 2
 date: 2026-12-01
 summary: Multi-year Advent of Code solutions in Python and Scala, with a 2026+ focus on first-principles CS reasoning and clean shared utilities.
 tags:

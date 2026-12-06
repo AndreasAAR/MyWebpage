@@ -37,11 +37,14 @@ title: Home
       <p>{{ project.summary }}</p>
       <div class="card-footer">
         <a href="{{ project.url | relative_url }}">Read more →</a>
-        {% if project.repo %}
-        <a href="{{ project.repo }}" target="_blank" rel="noopener">GitHub ↗</a>
-        {% elsif project.demo %}
-        <a href="{{ project.demo }}" target="_blank" rel="noopener">Live ↗</a>
-        {% endif %}
+        <div style="display:flex;gap:0.75rem;align-items:center;">
+          {% if project.demo %}
+          <a href="{{ project.demo }}" target="_blank" rel="noopener">Live ↗</a>
+          {% endif %}
+          {% if project.repo %}
+          <a href="{{ project.repo }}" target="_blank" rel="noopener">GitHub ↗</a>
+          {% endif %}
+        </div>
       </div>
     </article>
     {% endfor %}

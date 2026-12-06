@@ -2,7 +2,7 @@
 title: PageCast — EPUB & PDF to Audiobook Pipeline
 category: Audio & AI Engineering
 status: Active
-order: 2
+order: 3
 date: 2026-12-04
 summary: Python package, Typer CLI, and FastAPI studio converting public-domain and user-owned EPUB/PDF books into chapter-marked M4B/MP3 audiobooks with pluggable neural TTS, hybrid LLM formula cleanup, and EBU R128 loudness mastering.
 tags:

@@ -31,11 +31,14 @@ permalink: /projects/
     {% endif %}
     <div class="card-footer">
       <a href="{{ project.url | relative_url }}">Details →</a>
-      {% if project.repo %}
-      <a href="{{ project.repo }}" target="_blank" rel="noopener">Repo ↗</a>
-      {% elsif project.demo %}
-      <a href="{{ project.demo }}" target="_blank" rel="noopener">Live ↗</a>
-      {% endif %}
+      <div style="display:flex;gap:0.75rem;align-items:center;">
+        {% if project.demo %}
+        <a href="{{ project.demo }}" target="_blank" rel="noopener">Live ↗</a>
+        {% endif %}
+        {% if project.repo %}
+        <a href="{{ project.repo }}" target="_blank" rel="noopener">Repo ↗</a>
+        {% endif %}
+      </div>
     </div>
   </article>
   {% endfor %}

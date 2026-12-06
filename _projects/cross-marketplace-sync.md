@@ -2,7 +2,7 @@
 title: Cross-Marketplace Listing Sync & Pricing Engine
 category: Systems & Automation
 status: Private
-order: 2
+order: 4
 date: 2026-11-19
 summary: Personal automation system using a single marketplace as source of truth to synchronize secondhand listings, track seasonality and pricing floors, and manage polite, budgeted workflows.
 tags:

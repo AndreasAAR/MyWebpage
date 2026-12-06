@@ -2,7 +2,7 @@
 title: Swedish Regional Traffic Incident Predictor (WIP)
 category: Data Engineering & ML
 status: Work in Progress
-order: 4
+order: 1
 date: 2026-12-06
 summary: End-to-end DuckDB + dbt lakehouse and LightGBM Poisson risk model predicting regional traffic incident risk across Sweden's 21 counties, combining fleet exposure, calendar/daylight dynamics, SMHI forecasts, and Polisen vehicle-type NLP.
 tags:
@@ -14,8 +14,8 @@ tags:
   - Leaflet.js
   - GitHub Actions
 repo: https://github.com/AndreasAAR/traffic_accident_predictor
-demo: https://andreasaar.github.io/traffic_accident_predictor/
-embed_url: https://andreasaar.github.io/traffic_accident_predictor/?embed=1
+demo: https://andreasaar.github.io/traffic_accident_predictor/docs/
+embed_url: https://andreasaar.github.io/traffic_accident_predictor/docs/?embed=1
 embed_label: Interactive WIP Prototype · 21 Swedish Counties
 embed_height: 920
 ---
