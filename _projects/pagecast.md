@@ -62,10 +62,15 @@ This interactive **PageCast Browser Playground** runs **100% client-side** using
       <input id="pg-clean-noise" type="checkbox" checked /> Shorten URLs &amp; strip citations
     </label>
     <label style="display: inline-flex; align-items: center; gap: 0.4rem;">
-      Voice:
+      Kokoro Voice (Downloadable WAV):
       <select id="pg-voice" style="padding: 0.3rem 0.5rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text);">
-        <option value="af_heart">Heart (US Female)</option>
+        <option value="af_nova">Nova (US Female · Crisp)</option>
+        <option value="af_heart">Heart (US Female · Warm)</option>
+        <option value="af_bella">Bella (US Female)</option>
+        <option value="af_sky">Sky (US Female)</option>
+        <option value="bf_alice">Alice (UK Female · Articulate)</option>
         <option value="bf_emma">Emma (UK Female)</option>
+        <option value="bf_isabella">Isabella (UK Female)</option>
         <option value="bm_george">George (UK Male)</option>
         <option value="am_michael">Michael (US Male)</option>
       </select>
@@ -78,10 +83,10 @@ This interactive **PageCast Browser Playground** runs **100% client-side** using
 
   <label style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.9rem; cursor: pointer;">
     <input id="pg-rights" type="checkbox" style="margin-top: 0.2rem;" />
-    <span>I confirm this text is in the public domain or that I hold rights to convert it. <em>(First synthesis downloads ~86 MB Kokoro-82M weights into your browser cache.)</em></span>
+    <span>I confirm this text is in the public domain or that I hold rights to convert it. <em>(Kokoro-82M downloads ~86 MB once into your browser cache and produces downloadable WAV files.)</em></span>
   </label>
 
-  <button id="pg-synth-btn" type="button" disabled style="padding: 0.6rem 1.15rem; border-radius: 8px; border: none; background: var(--accent); color: #ffffff; font-weight: 600; cursor: pointer;">Generate Speech Locally</button>
+  <button id="pg-synth-btn" type="button" disabled style="padding: 0.6rem 1.15rem; border-radius: 8px; border: none; background: var(--accent); color: #ffffff; font-weight: 600; cursor: pointer;">Generate &amp; Download WAV (Kokoro-82M)</button>
   <div id="pg-status" style="margin-top: 0.65rem; font-size: 0.88rem; color: var(--text-muted);"></div>
 
   <div id="pg-audio-wrap" hidden style="margin-top: 0.85rem;">
