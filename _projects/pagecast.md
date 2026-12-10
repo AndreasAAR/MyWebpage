@@ -27,6 +27,73 @@ Listen to a **100% public-domain excerpt** from H. G. Wells' *The Time Machine* 
 
 ---
 
+## Try It Live in Your Browser (Zero Server · Runs Locally on Your Device)
+
+This interactive **PageCast Browser Playground** runs **100% client-side** using your own browser's CPU/RAM — nothing is uploaded to any server. Drop a short `.pdf`, `.epub`, or `.txt` (or load a sample), inspect the live **speech cleaner** stripping URLs, citations, and code blocks, and synthesize neural speech locally via **Kokoro-82M (WebAssembly / ONNX)**.
+
+<div id="pagecast-playground" style="background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin: 1.25rem 0;">
+  <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.9rem;">
+    <button type="button" data-sample="tech" style="padding: 0.45rem 0.85rem; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text); cursor: pointer; font-weight: 600;">Load Tech Excerpt</button>
+    <button type="button" data-sample="classic" style="padding: 0.45rem 0.85rem; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text); cursor: pointer; font-weight: 600;">Load Classic Sample</button>
+    <label style="padding: 0.45rem 0.85rem; border-radius: 8px; border: 1px dashed var(--accent); background: var(--accent-soft); color: var(--accent); cursor: pointer; font-weight: 600; font-size: 0.9rem;">
+      Upload PDF / EPUB / TXT
+      <input id="pg-file" type="file" accept=".pdf,.epub,.txt,.md" style="display: none;" />
+    </label>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem;">
+    <div>
+      <label for="pg-raw" style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.3rem;">Raw Input (Before Cleaning)</label>
+      <textarea id="pg-raw" rows="8" style="width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; resize: vertical;"></textarea>
+    </div>
+    <div>
+      <label for="pg-clean" style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.3rem;">Speech-Ready Output (After PageCast Cleaner)</label>
+      <textarea id="pg-clean" rows="8" readonly style="width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text); font-size: 0.88rem; resize: vertical;"></textarea>
+    </div>
+  </div>
+
+  <div id="pg-clean-stats" style="font-size: 0.82rem; color: var(--text-muted); margin: 0.5rem 0 0.9rem;"></div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 0.9rem; font-size: 0.9rem;">
+    <label style="display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer;">
+      <input id="pg-skip-code" type="checkbox" checked /> Skip code blocks
+    </label>
+    <label style="display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer;">
+      <input id="pg-clean-noise" type="checkbox" checked /> Shorten URLs &amp; strip citations
+    </label>
+    <label style="display: inline-flex; align-items: center; gap: 0.4rem;">
+      Voice:
+      <select id="pg-voice" style="padding: 0.3rem 0.5rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text);">
+        <option value="af_heart">Heart (US Female)</option>
+        <option value="bf_emma">Emma (UK Female)</option>
+        <option value="bm_george">George (UK Male)</option>
+        <option value="am_michael">Michael (US Male)</option>
+      </select>
+    </label>
+    <label style="display: inline-flex; align-items: center; gap: 0.4rem;">
+      Speed:
+      <input id="pg-speed" type="number" step="0.02" min="0.6" max="1.5" value="0.94" style="width: 4.5rem; padding: 0.3rem 0.45rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text);" />
+    </label>
+  </div>
+
+  <label style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.9rem; cursor: pointer;">
+    <input id="pg-rights" type="checkbox" style="margin-top: 0.2rem;" />
+    <span>I confirm this text is in the public domain or that I hold rights to convert it. <em>(First synthesis downloads ~86 MB Kokoro-82M weights into your browser cache.)</em></span>
+  </label>
+
+  <button id="pg-synth-btn" type="button" disabled style="padding: 0.6rem 1.15rem; border-radius: 8px; border: none; background: var(--accent); color: #ffffff; font-weight: 600; cursor: pointer;">Generate Speech Locally</button>
+  <div id="pg-status" style="margin-top: 0.65rem; font-size: 0.88rem; color: var(--text-muted);"></div>
+
+  <div id="pg-audio-wrap" hidden style="margin-top: 0.85rem;">
+    <audio id="pg-audio" controls style="width: 100%;"></audio>
+    <a id="pg-download" download="pagecast-browser-sample.wav" style="display: inline-block; margin-top: 0.5rem; font-size: 0.9rem; font-weight: 600; color: var(--accent);">Download WAV</a>
+  </div>
+</div>
+
+<script type="module" src="/MyWebpage/assets/js/pagecast-playground.js"></script>
+
+---
+
 ## Engineering Highlights
 
 Most hobby PDF-to-audio scripts dump raw text into a single TTS call and output a flat `.mp3`. PageCast is architected as a modular, testable media pipeline:

@@ -13,6 +13,7 @@
 | `_data/pokedex.yml` | YAML data source for `/pokedex/` (supports `locked: true` silhouette goals, `faded: true` opacity in-progress cards, and optional `sprite_id` for regional variants) |
 | `assets/css/style.css` | Main light/dark stylesheet, cards, prose, Pokédex grid & silhouette filters |
 | `assets/js/main.js` | Theme toggle (`localStorage`) and Pokédex category filter buttons |
+| `assets/js/pagecast-playground.js` | 100% client-side PageCast Live Playground (PDF/EPUB cleaner + Kokoro-82M WebAssembly TTS) |
 | `old_stubs/` | Excluded draft/legacy pages (`Bioinformatics.html`, `bioinformatics.md`, `pharma-data.md`) |
 | `audio/`, `images/`, `index.css`, `Laylas Advent Calendar.html` | Preserved legacy holiday page (not linked in main navigation) |
 
