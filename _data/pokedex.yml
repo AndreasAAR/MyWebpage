@@ -74,6 +74,15 @@
   url: /MyWebpage/projects/cross-marketplace-sync/
   link_label: Case study
 
+- id: 54
+  pokemon: Psyduck
+  category: project
+  title: StudyHub — Mobile-First Study & Workout PWA
+  date: 2026-12-21
+  notes: Built a zero-cost mobile PWA + Google Apps Script bridge turning Google Sheets into a spaced-repetition study hub (Missed Bank, Exam Gate, Mermaid reader) and ABA/BAB double-progression workout tracker.
+  url: /MyWebpage/projects/studyhub/
+  link_label: Case study
+
 - id: 163
   pokemon: Hoothoot
   category: project
