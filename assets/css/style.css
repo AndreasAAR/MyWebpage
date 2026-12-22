@@ -541,8 +541,13 @@ h3 {
   display: none;
 }
 
-.poke-card.is-locked {
+.poke-card.is-locked,
+.poke-card.is-planned {
   border-style: dashed;
+}
+
+.poke-card.is-planned {
+  opacity: 0.86;
 }
 
 .poke-card.is-locked .poke-visual img {
@@ -551,6 +556,14 @@ h3 {
 
 [data-theme="dark"] .poke-card.is-locked .poke-visual img {
   filter: brightness(0) invert(1) opacity(0.2);
+}
+
+.poke-card.is-planned .poke-visual img {
+  filter: brightness(0) opacity(0.13);
+}
+
+[data-theme="dark"] .poke-card.is-planned .poke-visual img {
+  filter: brightness(0) invert(1) opacity(0.13);
 }
 
 .poke-card.is-locked.is-faded .poke-visual img,
