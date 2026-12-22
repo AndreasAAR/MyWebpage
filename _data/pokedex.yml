@@ -35,6 +35,14 @@
   date: Ongoing
   notes: Working toward the DataCamp AI Engineer for Developers Associate certification.
 
+- id: 10
+  pokemon: Caterpie
+  category: certification
+  locked: true
+  title: dbt Analytics Engineering Certification
+  date: In progress
+  notes: Working toward the proctored dbt Analytics Engineering Certification — SQL modeling, incremental strategies, snapshots, testing, and DAG lineage.
+
 - id: 25
   pokemon: Pikachu
   category: project
