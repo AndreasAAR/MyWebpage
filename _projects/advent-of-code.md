@@ -17,11 +17,15 @@ repo: https://github.com/AndreasAAR/AndreasAAR-AdventOfCode
 
 A multi-year repository of Advent of Code solutions spanning **2019–2026**, primarily written in Python (with a Scala exploration in 2023).
 
-## 2026 Approach
+## CS & Systems Engineering Approach
 
-Starting in 2026, I'm using agentic coding as a pair-programming and learning partner — explicitly avoiding external spoilers or solution lookups, and instead deriving solutions from first principles and computer science fundamentals (hash maps, heaps, modular arithmetic, complexity trade-offs).
+Starting in 2026 (and working through the full backlog), I'm treating Advent of Code as an applied **Computer Science & Systems Development course** with agentic pair programming — explicitly avoiding external spoilers or solution lookups, and instead deriving every solution from first principles:
 
-- **Goal / Pokédex Reward:** If we finish Advent of Code 2026 successfully, we evolve Pikachu and add a **Raichu (#026)** to the [Project Pokédex](/MyWebpage/pokedex/)! ⚡
+- **Algorithms & Data Structures:** hash maps, heaps, bitmasks, Union-Find, graph search (BFS/Dijkstra/A\*), dynamic programming, linear algebra, and symbolic execution.
+- **Systems & Performance Craft:** complexity trade-offs, memory layout (`bytearray`, sparse vs. dense structures), profiling, and concurrency/parallelism trade-offs (when `multiprocessing` beats single-core vs. CPython GIL limits on `threading`).
+- **Real-Life Applicability:** mapping every puzzle's technique to production engineering domains (compilers, routing, chip design, databases, robotics).
+
+- **Goal / Pokédex Reward:** Conquer the **full Advent of Code backlog** from first principles to evolve Pikachu and unlock **Raichu (#026)** in the [Project Pokédex](/MyWebpage/pokedex/)! ⚡
 
 ## Structure
 

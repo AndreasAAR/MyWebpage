@@ -56,9 +56,9 @@
   pokemon: Raichu
   category: project
   locked: true
-  title: Advent of Code 2026 — Full Completion
+  title: Advent of Code — Full Backlog & CS Mastery
   date: In progress
-  notes: Unlock by completing all of Advent of Code 2026 from first principles (currently 22/24 stars).
+  notes: "Unlock by conquering the full Advent of Code backlog from first principles as a CS & systems engineering course — algorithms, data structures, memory/parallelism trade-offs, and real-world applications (2026: 24/24 stars COMPLETE!; 2025 & earlier backlog underway)."
   url: /MyWebpage/projects/advent-of-code/
   link_label: Track progress
 
@@ -72,6 +72,14 @@
   notes: Building an automated DuckDB + dbt lakehouse and LightGBM Poisson risk model predicting regional Swedish traffic incidents across 21 counties using fleet exposure, calendar/daylight dynamics, 10-day SMHI forecasts, and Polisen vehicle-type NLP.
   url: /MyWebpage/projects/traffic-accident-predictor/
   link_label: View WIP page
+
+- id: 28
+  pokemon: Sandslash
+  category: certification
+  planned: true
+  title: CNCF CKAD — Certified Kubernetes Application Developer
+  date: Planned
+  notes: Planned next after dbt — hands-on Kubernetes/OpenShift workloads, jobs, storage, RBAC, and debugging for modern DE & platform workflows.
 
 - id: 52
   pokemon: Meowth
