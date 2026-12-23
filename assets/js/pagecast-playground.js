@@ -116,6 +116,15 @@ function cleanTextForSpeech(raw, { skipCode = true, cleanNoise = true } = {}) {
   return paragraphs.join("\n\n").trim();
 }
 
+async function loadPdfWorkerBlobUrl() {
+  const res = await fetch(PDFJS_WORKER);
+  if (!res.ok) throw new Error("Failed to fetch PDF.js worker");
+  const code = await res.text();
+  return URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
+}
+
+let cachedPdfWorkerUrl = null;
+
 async function extractFileText(file, skipCode) {
   const name = file.name.toLowerCase();
   if (name.endsWith(".txt") || name.endsWith(".md")) {
@@ -123,9 +132,16 @@ async function extractFileText(file, skipCode) {
   }
   if (name.endsWith(".pdf")) {
     const pdfjs = await import(PDFJS_CDN);
-    pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+    if (!cachedPdfWorkerUrl) {
+      try {
+        cachedPdfWorkerUrl = await loadPdfWorkerBlobUrl();
+        pdfjs.GlobalWorkerOptions.workerSrc = cachedPdfWorkerUrl;
+      } catch {
+        // Fallback: run without dedicated worker if blocked
+      }
+    }
     const data = new Uint8Array(await file.arrayBuffer());
-    const doc = await pdfjs.getDocument({ data }).promise;
+    const doc = await pdfjs.getDocument({ data, disableWorker: !cachedPdfWorkerUrl }).promise;
     const maxPages = Math.min(doc.numPages, 4);
     const pages = [];
     for (let i = 1; i <= maxPages; i++) {
@@ -159,6 +175,43 @@ async function extractFileText(file, skipCode) {
     return parts.join("\n\n").slice(0, 12000);
   }
   throw new Error("Unsupported file type. Use .pdf, .epub, .txt, or .md.");
+}
+
+function splitIntoSpeechChunks(text, maxChars = 320) {
+  const chunks = [];
+  for (const para of text.split(/\n\n+/)) {
+    const trimmed = para.trim();
+    if (!trimmed) continue;
+    if (trimmed.length <= maxChars) {
+      chunks.push({ text: trimmed, pauseAfterMs: 450 });
+      continue;
+    }
+    const sentences = trimmed.split(/(?<=[.!?…])\s+/);
+    let current = "";
+    for (const s of sentences) {
+      if (!current) {
+        current = s;
+      } else if (current.length + 1 + s.length <= maxChars) {
+        current = `${current} ${s}`;
+      } else {
+        chunks.push({ text: current, pauseAfterMs: 180 });
+        current = s;
+      }
+    }
+    if (current) chunks.push({ text: current, pauseAfterMs: 450 });
+  }
+  return chunks;
+}
+
+function concatFloat32Arrays(arrays) {
+  const total = arrays.reduce((sum, arr) => sum + arr.length, 0);
+  const out = new Float32Array(total);
+  let offset = 0;
+  for (const arr of arrays) {
+    out.set(arr, offset);
+    offset += arr.length;
+  }
+  return out;
 }
 
 function encodeWavBlob(samples, sampleRate) {
@@ -274,23 +327,39 @@ function initPlayground() {
         });
       }
 
-      statusEl.textContent = "Synthesizing audio locally on your device...";
-      const audio = await ttsInstance.generate(text, {
-        voice: voiceEl.value || "af_heart",
-        speed: parseFloat(speedEl.value) || 0.94,
-      });
+      const chunks = splitIntoSpeechChunks(text, 320);
+      const pcmParts = [];
+      let sampleRate = 24000;
 
-      const blob =
-        typeof audio.toBlob === "function"
-          ? audio.toBlob()
-          : encodeWavBlob(audio.audio, audio.sampling_rate || 24000);
+      for (let i = 0; i < chunks.length; i++) {
+        statusEl.textContent = `Synthesizing chunk ${i + 1} of ${chunks.length} locally on your device...`;
+        // Yield to UI thread so the browser tab never freezes
+        await new Promise((r) => setTimeout(r, 0));
+
+        const audio = await ttsInstance.generate(chunks[i].text, {
+          voice: voiceEl.value || "af_nova",
+          speed: parseFloat(speedEl.value) || 0.94,
+        });
+        sampleRate = audio.sampling_rate || 24000;
+        if (audio.audio && audio.audio.length) {
+          pcmParts.push(audio.audio);
+          if (i < chunks.length - 1 && chunks[i].pauseAfterMs > 0) {
+            const silenceLen = Math.floor((sampleRate * chunks[i].pauseAfterMs) / 1000);
+            pcmParts.push(new Float32Array(silenceLen));
+          }
+        }
+      }
+
+      const merged = concatFloat32Arrays(pcmParts);
+      const blob = encodeWavBlob(merged, sampleRate);
 
       if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
       lastBlobUrl = URL.createObjectURL(blob);
       audioEl.src = lastBlobUrl;
       downloadEl.href = lastBlobUrl;
+      downloadEl.download = "pagecast-browser-sample.wav";
       audioWrap.hidden = false;
-      statusEl.textContent = "Done! Generated 100% locally in your browser.";
+      statusEl.textContent = `Done! Generated ${(merged.length / sampleRate).toFixed(1)}s of audio (${chunks.length} chunks) 100% locally in your browser.`;
     } catch (err) {
       statusEl.textContent = `Browser synthesis error: ${err.message}`;
     } finally {
